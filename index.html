@@ -10,9 +10,8 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="412f8043-30f7-40b4-a65a-52b0b3d4d723"></script>
 
     <style>
-        /* === BASE STYLES === * /
+        /* === BASE STYLES === */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
             background-color: #f4f7f6;
             color: #333;
             line-height: 1.6;
@@ -366,13 +365,196 @@
             .grade-selector { padding: 8px 12px; font-size: 1em; min-width: 60px; }
             .delete-course-btn { width: 25px; height: 25px; font-size: 18px; opacity: 1; }
         }
+
+        /* === NIGHT MODE === */
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 14px;
+            padding: 2px 10px;
+            font-size: 0.88em;
+            font-weight: bold;
+            cursor: pointer;
+            vertical-align: middle;
+            margin: 2px 0;
+            transition: background-color 0.2s;
+        }
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        html.night-mode {
+            color-scheme: dark;
+            background-color: #121318;
+        }
+        html.night-mode body {
+            background-color: #121318;
+            color: #e4e6eb;
+        }
+        html.night-mode .top-banner {
+            background-color: #1b2838;
+            border-bottom: 1px solid #2e3b4e;
+        }
+        html.night-mode .notice-banner {
+            background-color: #332701;
+            color: #ffda6a;
+            border-color: #664d03;
+        }
+        html.night-mode h1 {
+            color: #f0f2f5;
+        }
+        html.night-mode .user-profile {
+            background: #1e2028;
+            border-color: #343846;
+            color: #e4e6eb;
+        }
+        html.night-mode #signOutBtn {
+            color: #b0b3b8 !important;
+        }
+        html.night-mode .sync-status {
+            color: #4cd964;
+        }
+        html.night-mode .google-btn {
+            background-color: #24262f;
+            color: #e8eaed;
+            border-color: #444756;
+        }
+        html.night-mode .google-btn:hover {
+            background-color: #2e313d;
+            border-color: #5a8dee;
+            color: #8ab4f8;
+        }
+        html.night-mode .major-selector-container,
+        html.night-mode .useful-links-container,
+        html.night-mode .grading-container,
+        html.night-mode .add-course-container,
+        html.night-mode .suggestion-box-container {
+            background-color: #1e1f26;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            border: 1px solid #2e303b;
+        }
+        html.night-mode .major-selector-container label,
+        html.night-mode .useful-links-container h3,
+        html.night-mode .grading-container h3,
+        html.night-mode .add-course-container h3,
+        html.night-mode .suggestion-box-container h3 {
+            color: #e4e6eb;
+        }
+        html.night-mode .useful-links-container a {
+            color: #66b2ff;
+        }
+        html.night-mode #majorSelector,
+        html.night-mode .add-course-form input,
+        html.night-mode .add-course-form select,
+        html.night-mode #suggestionForm select,
+        html.night-mode #suggestionForm textarea {
+            background-color: #2a2c36;
+            color: #e4e6eb;
+            border-color: #444756;
+        }
+        html.night-mode .add-course-form label {
+            color: #b8bcc4;
+        }
+        html.night-mode .semester-column {
+            background-color: #1e1f26;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            border-top-color: #5b86c5;
+        }
+        html.night-mode .semester-column.summer-term {
+            border-top-color: #1abc9c;
+        }
+        html.night-mode .semester-column h2 {
+            color: #e4e6eb;
+            border-bottom-color: #30323e;
+        }
+        html.night-mode .semester-column h2::after {
+            color: #8e97a4;
+        }
+        html.night-mode .course-item {
+            background-color: #262832;
+            border-color: #383b4a;
+            color: #e4e6eb;
+        }
+        html.night-mode .course-item.course-graded {
+            background-color: #1c3b28;
+            border-color: #2d6a44;
+            color: #d8f3dc;
+        }
+        html.night-mode .course-code {
+            color: #a0a6b2;
+        }
+        html.night-mode .course-item.course-graded .course-code {
+            color: #a3cfbb;
+        }
+        html.night-mode .course-name-editable,
+        html.night-mode .course-code-editable {
+            background-color: #1e324a;
+            color: #cfe2ff;
+        }
+        html.night-mode .course-credits {
+            color: #79b8ff;
+            background-color: #323644;
+        }
+        html.night-mode .grade-selector {
+            background-color: #1c1e26;
+            color: #e4e6eb;
+            border-color: #444756;
+        }
+        html.night-mode .course-list.drop-target-empty {
+            background-color: #1a2736;
+            border-color: #4d94ff;
+        }
+        html.night-mode .grading-table th,
+        html.night-mode .grading-table td {
+            border-color: #343744;
+            color: #e4e6eb;
+        }
+        html.night-mode .grading-table th {
+            background-color: #272934;
+            color: #f0f2f5;
+        }
+        html.night-mode .grading-table tr:nth-child(even) {
+            background-color: #23252f;
+        }
+        html.night-mode .support-container {
+            background: linear-gradient(to right, #1e1e24, #25252d);
+            border-color: #333642;
+        }
+        html.night-mode .support-container h4 {
+            color: #f0f2f5 !important;
+        }
+        html.night-mode .support-container p {
+            color: #b0b3b8 !important;
+        }
+        html.night-mode .qr-toggle {
+            color: #b0b3b8;
+        }
+        html.night-mode footer {
+            border-top-color: #2f323d;
+            color: #a0a4ab;
+        }
+        html.night-mode footer p {
+            color: #a0a4ab !important;
+        }
+        html.night-mode footer a[href^="mailto"] {
+            color: #9ab4d0 !important;
+        }
     </style>
+    <script>
+        try {
+            if (localStorage.getItem('nightMode') === 'true') {
+                document.documentElement.classList.add('night-mode');
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body>
 
 <div class="top-banner">
     <a href="#gradingTableContainer">View Grading Scale</a> |
-    <a href="#suggestionBox">Report Bug</a>
+    <a href="#suggestionBox">Report Bug</a> |
+    <button id="darkModeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle Night Mode">🌙 Night Mode</button>
 </div>
 
 <div id="loginNoticeBanner" class="notice-banner">
@@ -537,8 +719,8 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     // 1. IMPORT APP CHECK MODULES
-    import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { initializeAppCheck, ReCaptchaV3Provider, getToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
+    import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -554,8 +736,6 @@
     let currentUser = null;
     let isFirebaseReady = false;
 
-
-
     try {
         app = initializeApp(firebaseConfig);
 
@@ -568,8 +748,35 @@
         auth = getAuth(app);
         db = getFirestore(app);
         isFirebaseReady = true;
+        getToken(appCheck).catch(() => {});
     } catch (e) {
         console.error("Firebase init failed:", e);
+    }
+
+    if (isFirebaseReady) {
+        let hadPendingRedirect = false;
+        try {
+            hadPendingRedirect = sessionStorage.getItem('cufe_redirect_pending') === '1';
+        } catch (e) {}
+
+        getRedirectResult(auth).then((result) => {
+            if (hadPendingRedirect) {
+                try { sessionStorage.removeItem('cufe_redirect_pending'); } catch (e) {}
+                if (!result && !auth.currentUser) {
+                    alert("Safari blocked the sign-in popup and cross-site redirect. Please turn off 'Block Pop-ups' in iPhone Settings → Apps → Safari (or open in Chrome) and try again.");
+                }
+            }
+        }).catch((error) => {
+            if (hadPendingRedirect) {
+                try { sessionStorage.removeItem('cufe_redirect_pending'); } catch (e) {}
+            }
+            console.error("Redirect sign-in error:", error);
+            if (error.code === 'auth/unauthorized-domain') {
+                alert("Please add cufeplan.tech to Authorized Domains in your Firebase Console!");
+            } else if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
+                alert("Sign in failed: " + error.message);
+            }
+        });
     }
 
     const semesterTitles = ["Semester 1", "Semester 2", "Summer 1", "Semester 3", "Semester 4", "Summer 2", "Semester 5", "Semester 6", "Summer 3", "Semester 7", "Semester 8", "Summer 4", "Semester 9", "Semester 10"];
@@ -616,7 +823,8 @@
             { id: "ccec-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry for Engineers", credits: 2 }, { id: "ccec-c2", semester: "Semester 1", code: "GENS001", name: "Critical and Creative Thinking", credits: 2 }, { id: "ccec-c3", semester: "Semester 1", code: "PHYS002", name: "Electricity and Magnetism", credits: 3 }, { id: "ccec-c4", semester: "Semester 1", code: "PHYS001", name: "Mechanical Properties of Matter", credits: 3 }, { id: "ccec-c5", semester: "Semester 1", code: "EMCS001", name: "Engineering Mechanics - Dynamics", credits: 3 }, { id: "ccec-c6", semester: "Semester 1", code: "INTS005", name: "Information Technology", credits: 2 }, { id: "ccec-c7", semester: "Semester 1", code: "MTHS002", name: "Calculus 1", credits: 3 }, { id: "ccec-c8", semester: "Semester 1", code: "GENS004", name: "Proficiency and Capacity", credits: 1 },
             { id: "ccec-c9", semester: "Semester 2", code: "GENS002", name: "Societal Issues", credits: 2 }, { id: "ccec-c10", semester: "Semester 2", code: "INTS001", name: "Engineering Graphics", credits: 3 }, { id: "ccec-c11", semester: "Semester 2", code: "PHYS102", name: "Modern Physics", credits: 3 }, { id: "ccec-c12", semester: "Semester 2", code: "CMPS102", name: "Programming Techniques", credits: 3 }, { id: "ccec-c13", semester: "Semester 2", code: "MTHS004", name: "Discrete Math.", credits: 3 }, { id: "ccec-c14", semester: "Semester 2", code: "EMCS002", name: "Eng. Mechanics - Statics", credits: 2 }, { id: "ccec-c15", semester: "Semester 2", code: "MTHS003", name: "Calculus 2", credits: 3 },
             { id: "ccec-c16", semester: "Semester 3", code: "E-A (GENS110)", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "ccec-c17", semester: "Semester 3", code: "CMPS103", name: "Data Structures & Algorithms", credits: 3 }, { id: "ccec-c18", semester: "Semester 3", code: "MTHS102", name: "Linear Algebra & Multivariable", credits: 3 }, { id: "ccec-c19", semester: "Semester 3", code: "CMPS202", name: "Intro to Database Systems", credits: 3 }, { id: "ccec-c20", semester: "Semester 3", code: "CMPS101", name: "Logic Design", credits: 3 }, { id: "ccec-c21", semester: "Semester 3", code: "EECS102", name: "Circuits 1", credits: 3 }, { id: "ccec-c22", semester: "Semester 3", code: "E-A (GENS005)", name: "Elective E-A (Writing Skills)", credits: 2 },
-            { id: "ccec-c23", semester: "Semester 4", "code": "E-A (GENS120)", "name": "Elective E-A (Econ & Acc)", "credits": 2}, { id: "ccec-c24", semester: "Semester 4", code: "MTHS104", name: "Differential Equations", credits: 3 }, { id: "ccec-c25", semester: "Semester 4", code: "EECS112", name: "Circuits 2", credits: 3 }, { id: "ccec-c26", semester: "Semester 4", code: "CMPS211", name: "Operating Systems", credits: 3 }, { id: "ccec-c27", semester: "Semester 4", code: "EPES125", name: "Electrical Power Engineering", credits: 3 }, { id: "ccec-c28", semester: "Semester 4", code: "CMPS211", name: "Advanced Programming", credits: 2 }, { id: "ccec-c29", semester: "Semester 4", code: "EECS203", name: "Signals Analysis", credits: 3 },                    { id: "ccec-c30", semester: "Summer 2", code: "CCES281", name: "Industrial Training-1", credits: 1 },
+            { id: "ccec-c23", semester: "Semester 4", "code": "E-A (GENS120)", "name": "Elective E-A (Econ & Acc)", "credits": 2}, { id: "ccec-c24", semester: "Semester 4", code: "MTHS104", name: "Differential Equations", credits: 3 }, { id: "ccec-c25", semester: "Semester 4", code: "EECS112", name: "Circuits 2", credits: 3 }, { id: "ccec-c26", semester: "Semester 4", code: "CMPS211", name: "Operating Systems", credits: 3 }, { id: "ccec-c27", semester: "Semester 4", code: "EPES125", name: "Electrical Power Engineering", credits: 3 }, { id: "ccec-c28", semester: "Semester 4", code: "CMPS211", name: "Advanced Programming", credits: 2 }, { id: "ccec-c29", semester: "Semester 4", code: "EECS203", name: "Signals Analysis", credits: 3 },
+            { id: "ccec-c30", semester: "Summer 2", code: "CCES281", name: "Industrial Training-1", credits: 1 },
             { id: "ccec-c31", semester: "Semester 5", code: "MTHS114", name: "Numerical Analysis", credits: 3 }, { id: "ccec-c32", semester: "Semester 5", code: "CMPS302", name: "Algorithms Design & Analysis", credits: 3 }, { id: "ccec-c33", semester: "Semester 5", code: "CMPS201", name: "Microprocessor Systems", credits: 3 }, { id: "ccec-c34", semester: "Semester 5", code: "MTHS204", name: "Advanced Probability & Stats", credits: 3 }, { id: "ccec-c35", semester: "Semester 5", code: "EECS304", name: "Control-1", credits: 3 }, { id: "ccec-c36", semester: "Semester 5", code: "EECS100", name: "Lab", credits: 2 }, { id: "ccec-c37", semester: "Semester 5", code: "CMPS425", name: "Computer Consultation", credits: 2 },
             { id: "ccec-c38", semester: "Semester 6", code: "CMPS301", name: "Computer Architecture", credits: 3 }, { id: "ccec-c39", semester: "Semester 6", code: "CMPS405", name: "Computer Networks", credits: 3 }, { id: "ccec-c40", semester: "Semester 6", code: "CMPS203", name: "Software Engineering", credits: 3 }, { id: "ccec-c41", semester: "Semester 6", code: "CMPSXXX", name: "Elective - 1", credits: 2 }, { id: "ccec-c42", semester: "Semester 6", code: "CMPS445", name: "Embedded Systems", credits: 3 }, { id: "ccec-c43", semester: "Semester 6", code: "GENS208", name: "Marketing", credits: 2 }, { id: "ccec-c44", semester: "Semester 6", code: "EECS101", name: "Electronics-1: Basic Circuits", credits: 3 },
             { id: "ccec-c45", semester: "Summer 3", code: "CCES381", name: "Industrial Training-2", credits: 2 },
@@ -626,13 +834,15 @@
         "Communication & Computer (CCEE)": [
             { id: "ccee-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry for Engineers", credits: 2 }, { id: "ccee-c2", semester: "Semester 1", code: "GENS001", name: "Critical and Creative Thinking", credits: 2 }, { id: "ccee-c3", semester: "Semester 1", code: "PHYS002", name: "Electricity and Magnetism", credits: 3 }, { id: "ccee-c4", semester: "Semester 1", code: "PHYS001", name: "Mechanical Properties of Matter", credits: 3 }, { id: "ccee-c5", semester: "Semester 1", code: "EMCS001", name: "Engineering Mechanics - Dynamics", credits: 3 }, { id: "ccee-c6", semester: "Semester 1", code: "INTS005", name: "Information Technology", credits: 2 }, { id: "ccee-c7", semester: "Semester 1", code: "MTHS002", name: "Calculus 1", credits: 3 }, { id: "ccee-c8", semester: "Semester 1", code: "GENS004", name: "Proficiency and Capacity", credits: 1 },
             { id: "ccee-c9", semester: "Semester 2", code: "E-A (GENS005)", name: "Elective E-A (Writing Skills)", credits: 2 }, { id: "ccee-c10", semester: "Semester 2", code: "INTS001", name: "Engineering Graphics", credits: 3 }, { id: "ccee-c11", semester: "Semester 2", code: "PHYS102", name: "Modern Physics", credits: 3 }, { id: "ccee-c12", semester: "Semester 2", code: "CMPS102", name: "Programming Techniques", credits: 3 }, { id: "ccee-c13", semester: "Semester 2", code: "MTHS004", name: "Discrete Math.", credits: 3 }, { id: "ccee-c14", semester: "Semester 2", code: "EMCS002", name: "Eng. Mechanics - Statics", credits: 2 }, { id: "ccee-c15", semester: "Semester 2", code: "MTHS003", name: "Calculus 2", credits: 3 },
-            { id: "ccee-c16", semester: "Semester 3", code: "CMPS101", name: "Logic Design-1", credits: 3 }, { id: "ccee-c17", semester: "Semester 3", code: "CMPS103", name: "Data Structures & Algorithms", credits: 3 }, { id: "ccee-c18", semester: "Semester 3", code: "MTHS102", name: "Linear Algebra & Multivariable", credits: 3 }, { id: "ccee-c19", semester: "Semester 3", code: "EECS102", name: "Circuits 1", credits: 3 }, { id: "ccee-c20", semester: "Semester 3", code: "EPES125", name: "Electrical Power Engineering", credits: 3 }, { id: "ccee-c21", semester: "Semester 3", code: "MTHS104", name: "Differential Equations", credits: 3 }, { id: "ccee-c22", semester: "Semester 3", code: "CCES280", name: "Engineering Seminar", credits: 1 },                    { id: "ccee-c23", semester: "Semester 4", code: "E-A (GENS110)", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "ccee-c24", semester: "Semester 4", code: "EECS101", name: "Electronics-1: Basic Circuits", credits: 3 }, { id: "ccee-c25", semester: "Semester 4", code: "MTHS204", name: "Advanced Probability & Stats", credits: 3 }, { id: "ccee-c26", semester: "Semester 4", code: "EECSN203", name: "Signal Analysis", credits: 3 }, { id: "ccee-c27", semester: "Semester 4", code: "EECS100", name: "Lab", credits: 2 }, { id: "ccee-c28", semester: "Semester 4", code: "EECS112", name: "Circuits 2", credits: 3 }, { id: "ccee-c29", semester: "Semester 4", code: "PHYS211", name: "Electromagnetic Fields", credits: 3 },
+            { id: "ccee-c16", semester: "Semester 3", code: "CMPS101", name: "Logic Design-1", credits: 3 }, { id: "ccee-c17", semester: "Semester 3", code: "CMPS103", name: "Data Structures & Algorithms", credits: 3 }, { id: "ccee-c18", semester: "Semester 3", code: "MTHS102", name: "Linear Algebra & Multivariable", credits: 3 }, { id: "ccee-c19", semester: "Semester 3", code: "EECS102", name: "Circuits 1", credits: 3 }, { id: "ccee-c20", semester: "Semester 3", code: "EPES125", name: "Electrical Power Engineering", credits: 3 }, { id: "ccee-c21", semester: "Semester 3", code: "MTHS104", name: "Differential Equations", credits: 3 }, { id: "ccee-c22", semester: "Semester 3", code: "CCES280", name: "Engineering Seminar", credits: 1 },
+            { id: "ccee-c23", semester: "Semester 4", code: "E-A (GENS110)", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "ccee-c24", semester: "Semester 4", code: "EECS101", name: "Electronics-1: Basic Circuits", credits: 3 }, { id: "ccee-c25", semester: "Semester 4", code: "MTHS204", name: "Advanced Probability & Stats", credits: 3 }, { id: "ccee-c26", semester: "Semester 4", code: "EECSN203", name: "Signal Analysis", credits: 3 }, { id: "ccee-c27", semester: "Semester 4", code: "EECS100", name: "Lab", credits: 2 }, { id: "ccee-c28", semester: "Semester 4", code: "EECS112", name: "Circuits 2", credits: 3 }, { id: "ccee-c29", semester: "Semester 4", code: "PHYS211", name: "Electromagnetic Fields", credits: 3 },
             { id: "ccee-c30", semester: "Summer 2", code: "CCES281", name: "Industrial Training-1", credits: 1 },
             { id: "ccee-c31", semester: "Semester 5", code: "CMPS201", name: "Microprocessor Systems-1", credits: 3 }, { id: "ccee-c32", semester: "Semester 5", code: "CMPS202", name: "Intro to Database Systems", credits: 3 }, { id: "ccee-c33", semester: "Semester 5", code: "EECS306", name: "Communications-1", credits: 3 }, { id: "ccee-c34", semester: "Semester 5", code: "CMPS211", name: "Operating Systems", credits: 3 }, { id: "ccee-c35", semester: "Semester 5", code: "GENSXXX", name: "UR ELECTIVE (TOPICS)", credits: 2 }, { id: "ccee-c36", semester: "Semester 5", code: "EECS205", name: "Electromagnetics -1", credits: 3 }, { id: "ccee-c37", semester: "Semester 5", code: "E-A (GENS120)", name: "Elective E-A (Econ & Acc)", credits: 2 },
             { id: "ccee-c38", semester: "Semester 6", code: "CMPS211", name: "Advanced Programming", credits: 3 }, { id: "ccee-c39", semester: "Semester 6", code: "CMPS301", name: "Computer Architecture", credits: 3 }, { id: "ccee-c40", semester: "Semester 6", code: "EECS316", name: "Communications-2", credits: 3 }, { id: "ccee-c41", semester: "Semester 6", code: "EECS201", name: "Electronics-2: Analog & Digital", credits: 3 }, { id: "ccee-c42", semester: "Semester 6", code: "CMPS303", name: "Control-1", credits: 3 }, { id: "ccee-c43", semester: "Semester 6", code: "EECS305", name: "Electromagnetics -2", credits: 2 }, { id: "ccee-c44", semester: "Semester 6", code: "GENS2XX", name: "(UR) Free Elective", credits: 2 },
             { id: "ccee-c45", semester: "Summer 3", code: "CCES381", name: "Industrial Training-2", credits: 2 },
             { id: "ccee-c46", semester: "Semester 7", code: "CMPS405", name: "Computer Networks", credits: 3 }, { id: "ccee-c47", semester: "Semester 7", code: "EECSXXX", name: "Elective - 1", credits: 3 }, { id: "ccee-c48", semester: "Semester 7", code: "CCES481", name: "GP-1", credits: 1 }, { id: "ccee-c49", semester: "Semester 7", code: "EECS301", name: "Electronics-3", credits: 3 }, { id: "ccee-c50", semester: "Semester 7", code: "EECSXXX", name: "Elective - 2", credits: 3 }, { id: "ccee-c51", semester: "Semester 7", code: "EECSXXX", name: "Elective - 3", credits: 3 }, { id: "ccee-c52", semester: "Semester 7", code: "MTHS114", name: "Numerical Analysis", credits: 3 },
-            { id: "ccee-c53", semester: "Semester 8", code: "EECSXXX", name: "Elective - 4", credits: 3 }, { id: "ccee-c54", semester: "Semester 8", code: "EECSXXX", name: "Elective - 5", credits: 3 }, { id: "ccee-c55", semester: "Semester 8", code: "CCES481", name: "GP-2", credits: 3 }, { id: "ccee-c56", semester: "Semester 8", code: "EECSXXX", name: "Elective - 6", credits: 3 }, { id: "ccee-c57", semester: "Semester 8", code: "EECSXXX", name: "Elective - 7", credits: 3 }, { id: "ccee-c58", semester: "Semester 8", code: "EECS404", name: "Control-2", credits: 4}                ],
+            { id: "ccee-c53", semester: "Semester 8", code: "EECSXXX", name: "Elective - 4", credits: 3 }, { id: "ccee-c54", semester: "Semester 8", code: "EECSXXX", name: "Elective - 5", credits: 3 }, { id: "ccee-c55", semester: "Semester 8", code: "CCES481", name: "GP-2", credits: 3 }, { id: "ccee-c56", semester: "Semester 8", code: "EECSXXX", name: "Elective - 6", credits: 3 }, { id: "ccee-c57", semester: "Semester 8", code: "EECSXXX", name: "Elective - 7", credits: 3 }, { id: "ccee-c58", semester: "Semester 8", code: "EECS404", name: "Control-2", credits: 4 }
+        ],
         "Construction Engineering & Management (CEM)": [
             // Semester 1 (Fall) - 19 Credits
             { id: "cem-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry for Engineers", credits: 2 },
@@ -721,9 +931,11 @@
             { id: "eee-c16", semester: "Semester 3", code: "MTHS102", name: "Linear Algebra & Multivariable", credits: 3 }, { id: "eee-c17", semester: "Semester 3", code: "MTHS104", name: "Differential Equations", credits: 3 }, { id: "eee-c18", semester: "Semester 3", code: "CVES125", name: "Civil Engineering", credits: 2 }, { id: "eee-c19", semester: "Semester 3", code: "CMPS102", name: "Programming Techniques", credits: 3 }, { id: "eee-c20", semester: "Semester 3", code: "EPES204", name: "Energy Conversion", credits: 3 }, { id: "eee-c21", semester: "Semester 3", code: "EECS102", name: "Cicruits-1", credits: 3 }, { id: "eee-c22", semester: "Semester 3", code: "GENSOXX", name: "Elective Course UR", credits: 2 },
             { id: "eee-c23", semester: "Semester 4", code: "EECS102", name: "Cicruits-2", credits: 3 }, { id: "eee-c24", semester: "Semester 4", code: "EECS112", name: "Electronics-1: Basic Circuits", credits: 3 }, { id: "eee-c25", semester: "Semester 4", code: "EECS101", name: "Basic Laboratory", credits: 2 }, { id: "eee-c26", semester: "Semester 4", code: "MTHS204", name: "Advanced Probability and Stats", credits: 3 }, { id: "eee-c27", semester: "Semester 4", code: "EECS203", name: "Signal Analysis", credits: 3 }, { id: "eee-c28", semester: "Semester 4", code: "EPES203", name: "Electromagnetic Fields", credits: 3 }, { id: "eee-c29", semester: "Semester 4", code: "GENS120", name: "Fundamentals of Econ & Acc", credits: 2 },
             { id: "eee-c30", semester: "Summer 2", code: "EEES281", name: "Industrial Training-1", credits: 1 },
-            { id: "eee-c31", semester: "Semester 5", code: "CMPS103", name: "Data Structures & Algorithms", credits: 3 }, { id: "eee-c32", semester: "Semester 5", code: "MEPS219", name: "Mechanical Power Engineering", credits: 3 }, { id: "eee-c33", semester: "Semester 5", code: "EEES280", name: "Engineering Seminar", credits: 1 }, { id: "eee-c34", semester: "Semester 5", code: "EPES307", name: "Electrical Measurements", credits: 3 }, { id: "eee-c35", semester: "Semester 5", code: "EPES302", name: "Elements of Power Systems", credits: 3 }, { id: "eee-c36", semester: "Semester 5", code: "EECS202", name: "Operational Amplifiers", credits: 3 }, { id: "eee-c37", semester: "Semester 5", code: "EPES301", name: "Electrical Machines-1", credits: 3 },                    { id: "eee-c38", semester: "Semester 6", code: "EPES311", name: "Microprocessors", credits: 4 }, { id: "eee-c39", semester: "Semester 6", code: "EECS306", name: "Communications-1: Analogue", credits: 3 }, { id: "eee-c40", semester: "Semester 6", code: "MTHS114", name: "Numerical Analysis", credits: 3 }, { id: "eee-c41", semester: "Semester 6", code: "EPES306", name: "Power Electronics (1)", credits: 3 }, { id: "eee-c42", semester: "Semester 6", code: "EPES304", name: "Automatic Control Systems", credits: 3 }, { id: "eee-c43", semester: "Semester 6", code: "EPES308", name: "Electrical Machines-2", credits: 3 },
+            { id: "eee-c31", semester: "Semester 5", code: "CMPS103", name: "Data Structures & Algorithms", credits: 3 }, { id: "eee-c32", semester: "Semester 5", code: "MEPS219", name: "Mechanical Power Engineering", credits: 3 }, { id: "eee-c33", semester: "Semester 5", code: "EEES280", name: "Engineering Seminar", credits: 1 }, { id: "eee-c34", semester: "Semester 5", code: "EPES307", name: "Electrical Measurements", credits: 3 }, { id: "eee-c35", semester: "Semester 5", code: "EPES302", name: "Elements of Power Systems", credits: 3 }, { id: "eee-c36", semester: "Semester 5", code: "EECS202", name: "Operational Amplifiers", credits: 3 }, { id: "eee-c37", semester: "Semester 5", code: "EPES301", name: "Electrical Machines-1", credits: 3 },
+            { id: "eee-c38", semester: "Semester 6", code: "EPES311", name: "Microprocessors", credits: 4 }, { id: "eee-c39", semester: "Semester 6", code: "EECS306", name: "Communications-1: Analogue", credits: 3 }, { id: "eee-c40", semester: "Semester 6", code: "MTHS114", name: "Numerical Analysis", credits: 3 }, { id: "eee-c41", semester: "Semester 6", code: "EPES306", name: "Power Electronics (1)", credits: 3 }, { id: "eee-c42", semester: "Semester 6", code: "EPES304", name: "Automatic Control Systems", credits: 3 }, { id: "eee-c43", semester: "Semester 6", code: "EPES308", name: "Electrical Machines-2", credits: 3 },
             { id: "eee-c44", semester: "Summer 3", code: "EEES381", name: "Industrial Training-2", credits: 2 },
-            { id: "eee-c45", semester: "Semester 7", code: "EPES402", name: "Power System Analysis", credits: 3 }, { id: "eee-c46", semester: "Semester 7", code: "EPES404", name: "Digital Control Systems", credits: 3 }, { id: "eee-c47", semester: "Semester 7", code: "EPES40X", name: "Elective (3)", credits: 3 }, { id: "eee-c48", semester: "Semester 7", code: "EPES40X", name: "Elective (4)", credits: 3 }, { id: "eee-c49", semester: "Semester 7", code: "EPES40X", name: "Elective (5)", credits: 3 }, { id: "eee-c50", semester: "Semester 7", code: "EPES4XX", name: "Elective (6)", credits: 3 }, { id: "eee-c51", semester: "Semester 7", code: "EEES481", name: "Graduation Project (1)", credits: 1 },                    { id: "eee-c52", semester: "Semester 8", code: "GENS110", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "eee-c53", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (2)", credits: 3 }, { id: "eee-c54", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (3)", credits: 3 }, { id: "eee-c55", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (4)", credits: 3 }, { id: "eee-c56", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (5)", credits: 3 }, { id: "eee-c57", semester: "Semester 8", code: "EEES482", name: "Graduation Project (2)", credits: 3 }, { id: "eee-c58", semester: "Semester 8", code: "GENS3XX", name: "Elective Course UR", credits: 2 }
+            { id: "eee-c45", semester: "Semester 7", code: "EPES402", name: "Power System Analysis", credits: 3 }, { id: "eee-c46", semester: "Semester 7", code: "EPES404", name: "Digital Control Systems", credits: 3 }, { id: "eee-c47", semester: "Semester 7", code: "EPES40X", name: "Elective (3)", credits: 3 }, { id: "eee-c48", semester: "Semester 7", code: "EPES40X", name: "Elective (4)", credits: 3 }, { id: "eee-c49", semester: "Semester 7", code: "EPES40X", name: "Elective (5)", credits: 3 }, { id: "eee-c50", semester: "Semester 7", code: "EPES4XX", name: "Elective (6)", credits: 3 }, { id: "eee-c51", semester: "Semester 7", code: "EEES481", name: "Graduation Project (1)", credits: 1 },
+            { id: "eee-c52", semester: "Semester 8", code: "GENS110", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "eee-c53", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (2)", credits: 3 }, { id: "eee-c54", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (3)", credits: 3 }, { id: "eee-c55", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (4)", credits: 3 }, { id: "eee-c56", semester: "Semester 8", code: "EPES4XX", name: "Elective Course (5)", credits: 3 }, { id: "eee-c57", semester: "Semester 8", code: "EEES482", name: "Graduation Project (2)", credits: 3 }, { id: "eee-c58", semester: "Semester 8", code: "GENS3XX", name: "Elective Course UR", credits: 2 }
         ],
         "Mechanical Design (MDE)": [
             { id: "mde-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry For Engineers", credits: 2 }, { id: "mde-c2", semester: "Semester 1", code: "MTHS002", name: "Calculus 1", credits: 3 }, { id: "mde-c3", semester: "Semester 1", code: "PHYS001", name: "Mechanical Properties of Matter", credits: 3 }, { id: "mde-c4", semester: "Semester 1", code: "EMCS001", name: "Engineering Mechanics Dynamics", credits: 3 }, { id: "mde-c5", semester: "Semester 1", code: "INTS005", name: "Information Technology", credits: 2 }, { id: "mde-c6", semester: "Semester 1", code: "GENS004", name: "Proficiency and Capacity", credits: 1 }, { id: "mde-c7", semester: "Semester 1", code: "INTS001", name: "Engineering Graphics", credits: 3 }, { id: "mde-c8", semester: "Semester 1", code: "GENS001", name: "Critical and Creative Thinking", credits: 2 },
@@ -746,7 +958,8 @@
             { id: "mee-c31", semester: "Semester 5", code: "GENSOXX", name: "E-0 (Elective)", credits: 2 }, { id: "mee-c32", semester: "Semester 5", code: "GENS3XX", name: "E-1 (Elective)", credits: 2 }, { id: "mee-c33", semester: "Semester 5", code: "EPES303", name: "Electric Drive Systems", credits: 3 }, { id: "mee-c34", semester: "Semester 5", code: "MDPS355", name: "Dynamics of Machine", credits: 3 }, { id: "mee-c35", semester: "Semester 5", code: "MCNS326", name: "Heat Transfer", credits: 3 }, { id: "mee-c36", semester: "Semester 5", code: "MDPS352", name: "Machine Design", credits: 3 }, { id: "mee-c37", semester: "Semester 5", code: "CMPS102", name: "Programming Techniques", credits: 3 },
             { id: "mee-c38", semester: "Semester 6", code: "MDPS251", name: "Robotics Engineering", credits: 3 }, { id: "mee-c39", semester: "Semester 6", code: "EPES302", name: "Industrial Instrumentation", credits: 3 }, { id: "mee-c40", semester: "Semester 6", code: "MDPS372", name: "Control System Dynamics", credits: 3 }, { id: "mee-c41", semester: "Semester 6", code: "MDPS355", name: "Design of Mechatronics Systems", credits: 4 }, { id: "mee-c42", semester: "Semester 6", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 1 (E2)", credits: 3 }, { id: "mee-c43", semester: "Semester 6", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 2 (E2)", credits: 3 },
             { id: "mee-c44", semester: "Summer 3", code: "MEES381", name: "Industrial Training-2", credits: 2 },
-            { id: "mee-c45", semester: "Semester 7", code: "CMPS201", name: "Microprocessor Systems", credits: 3 }, { id: "mee-c46", semester: "Semester 7", code: "EPES302", name: "Programmable Logic Control", credits: 3 }, { id: "mee-c47", semester: "Semester 7", code: "MDPS372", name: "Automatic Control I", credits: 3 }, { id: "mee-c48", semester: "Semester 7", code: "EPES305", name: "Industrial Communications & Network", credits: 3 }, { id: "mee-c49", semester: "Semester 7", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 3 (E2)", credits: 3 }, { id: "mee-c50", semester: "Semester 7", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 4 (E3)", credits: 3 }, { id: "mee-c51", semester: "Semester 7", code: "XXXSXXX", name: "Graduation Project 1", credits: 1 },                    { id: "mee-c52", semester: "Semester 8", code: "CMPS201", name: "Embedded systems", credits: 2 }, { id: "mee-c53", semester: "Semester 8", code: "MDPS371", name: "Mechanical Vibrations", credits: 3 }, { id: "mee-c54", semester: "Semester 8", code: "MDPS470", name: "Mechatronics Lab", credits: 2 }, { id: "mee-c55", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 5 (E2)", credits: 3 }, { id: "mee-c56", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 6 (E2)", credits: 3 }, { id: "mee-c57", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 7 (E3)", credits: 3 }, { id: "mee-c58", semester: "Semester 8", code: "MEES482", name: "GRADUATION PROJECT 2", credits: 3 }
+            { id: "mee-c45", semester: "Semester 7", code: "CMPS201", name: "Microprocessor Systems", credits: 3 }, { id: "mee-c46", semester: "Semester 7", code: "EPES302", name: "Programmable Logic Control", credits: 3 }, { id: "mee-c47", semester: "Semester 7", code: "MDPS372", name: "Automatic Control I", credits: 3 }, { id: "mee-c48", semester: "Semester 7", code: "EPES305", name: "Industrial Communications & Network", credits: 3 }, { id: "mee-c49", semester: "Semester 7", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 3 (E2)", credits: 3 }, { id: "mee-c50", semester: "Semester 7", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 4 (E3)", credits: 3 }, { id: "mee-c51", semester: "Semester 7", code: "XXXSXXX", name: "Graduation Project 1", credits: 1 },
+            { id: "mee-c52", semester: "Semester 8", code: "CMPS201", name: "Embedded systems", credits: 2 }, { id: "mee-c53", semester: "Semester 8", code: "MDPS371", name: "Mechanical Vibrations", credits: 3 }, { id: "mee-c54", semester: "Semester 8", code: "MDPS470", name: "Mechatronics Lab", credits: 2 }, { id: "mee-c55", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 5 (E2)", credits: 3 }, { id: "mee-c56", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 6 (E2)", credits: 3 }, { id: "mee-c57", semester: "Semester 8", code: "XXXSXXX", name: "PROGRAM REQUIREMENT 7 (E3)", credits: 3 }, { id: "mee-c58", semester: "Semester 8", code: "MEES482", name: "GRADUATION PROJECT 2", credits: 3 }
         ],
         "Industrial Engineering and Management (IEM)": [
             { id: "iem-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry for Engineers", credits: 2 },
@@ -817,7 +1030,7 @@
             { id: "iem-c57", semester: "Semester 8", code: "MDPS485", name: "Industrial Design Lab", credits: 2 },
             { id: "iem-c58", semester: "Semester 8", code: "IEMS482", name: "Graduation Project 2", credits: 3 }
         ],
-        "Petrochemical Process (PPS)": [
+"Petrochemical Process (PPS)": [
             { id: "pps-c1", semester: "Semester 1", code: "INTS001", name: "Engineering Graphics", credits: 3 }, { id: "pps-c2", semester: "Semester 1", code: "MTHS002", name: "Calculus 1", credits: 3 }, { id: "pps-c3", semester: "Semester 1", code: "PHYS001", name: "Mechanical Properties of Matter", credits: 3 }, { id: "pps-c4", semester: "Semester 1", code: "EMCS001", name: "Engineering Mechanics Dynamics", credits: 3 }, { id: "pps-c5", semester: "Semester 1", code: "INTS005", name: "Information Technology", credits: 2 }, { id: "pps-c6", semester: "Semester 1", code: "GENS004", name: "Proficiency and Capacity", credits: 1 }, { id: "pps-c7", semester: "Semester 1", code: "CHES001", name: "Chemistry For Engineers", credits: 2 }, { id: "pps-c8", semester: "Semester 1", code: "GENS001", name: "Critical and Creative Thinking", credits: 2 },
             { id: "pps-c9", semester: "Semester 2", code: "GENS005", name: "Elective E-A (Writing Skills)", credits: 2 }, { id: "pps-c10", semester: "Semester 2", code: "MTHS003", name: "Calculus 2", credits: 3 }, { id: "pps-c11", semester: "Semester 2", code: "GENS002", name: "Societal Issues", credits: 2 }, { id: "pps-c12", semester: "Semester 2", code: "EMC002", name: "Eng. Mechanics Statics", credits: 2 }, { id: "pps-c13", semester: "Semester 2", code: "PHYS002", name: "Electricity and Magnetism", credits: 3 }, { id: "pps-c14", semester: "Semester 2", code: "CHES101", name: "Organic Chemistry-1", credits: 2 }, { id: "pps-c15", semester: "Semester 2", code: "CHES102", name: "Chemical Engineering Fundamentals", credits: 3 }, { id: "pps-c16", semester: "Semester 2", code: "CHES103", name: "Material Science for Petrochemical Eng.", credits: 2 },
             { id: "pps-c17", semester: "Semester 3", code: "MTHS102", name: "Linear Algebra & Multivariable", credits: 3 }, { id: "pps-c18", semester: "Semester 3", code: "PES201", name: "Intro to Petroleum Industry", credits: 3 }, { id: "pps-c19", semester: "Semester 3", code: "GENS110", name: "Elective E-A (Mgmt, Risk, Env)", credits: 2 }, { id: "pps-c20", semester: "Semester 3", code: "CHES202", name: "Physical Chemistry -1", credits: 2 }, { id: "pps-c21", semester: "Semester 3", code: "PES202", name: "General Geology", credits: 3 }, { id: "pps-c22", semester: "Semester 3", code: "CHES201", name: "Fluid Mechanics", credits: 3 }, { id: "pps-c23", semester: "Semester 3", code: "INTS201", name: "Electrical Engineering", credits: 3 },
@@ -827,7 +1040,7 @@
             { id: "pps-c39", semester: "Semester 6", code: "CHES303", name: "Cryogenic Processes", credits: 2 }, { id: "pps-c40", semester: "Semester 6", code: "CHES304", name: "Heat Transfer and Applications", credits: 3 }, { id: "pps-c41", semester: "Semester 6", code: "CHES307", name: "Application of Machine Learning", credits: 3 }, { id: "pps-c42", semester: "Semester 6", code: "CHES305", name: "Chemical Reactor Design", credits: 3 }, { id: "pps-c43", semester: "Semester 6", code: "GENS120", name: "Fundamentals of Econ & Acc", credits: 2 }, { id: "pps-c44", semester: "Semester 6", code: "CHES306", name: "Process Control", credits: 3 }, { id: "pps-c45", semester: "Semester 6", code: "E4", name: "Elective -E3", credits: 3 },
             { id: "pps-c46", semester: "Summer 3", code: "PPSS381", name: "Industrial Training-2", credits: 2 },
             { id: "pps-c47", semester: "Semester 7", code: "PES401", name: "Petroleum Production Engineering", credits: 3 }, { id: "pps-c48", semester: "Semester 7", code: "CHES401", name: "Eng. Equipment Design", credits: 3 }, { id: "pps-c49", semester: "Semester 7", code: "CHES402", name: "Petrochemicals from Oil and Gas", credits: 3 }, { id: "pps-c50", semester: "Semester 7", code: "CHES403", name: "Petroleum Refining Engineering", credits: 3 }, { id: "pps-c51", semester: "Semester 7", code: "CHES404", name: "Process and Plant Design", credits: 3 }, { id: "pps-c52", semester: "Semester 7", code: "CHES405", name: "Mass Transfer", credits: 3 }, { id: "pps-c53", semester: "Semester 7", code: "PPSS481", name: "Graduation Project - 1", credits: 1 },
-            { id: "pps-c54", semester: "Semester 8", code: "E4", name: "Elective -4", credits: 3 }, { id: "pps-c55", semester: "Semester 8", code: "E5", name: "Elective -5", credits: 3 }, { id: "pps-c56", semester: "Semester 8", code: "E5", name: "Elective -6", credits: 3 }, { id: "pps-c57", semester: "Semester 8", code: "METS401", name: "Electrochemistry and Corrosion", credits: 3 }, { id: "pps-c58", semester: "Semester 8", code: "CHES406", name: "Economics of Oil and Gas", credits: 2 }, { id: "pps-c59", semester: "Semester 8", code: "CHES407", name: "Separation Processes", credits: 2 }, { id: "pps-c60", semester: "Semester 8", code: "PPSS482", name: "Graduation Project - 2", credits: 3 }               
+            { id: "pps-c54", semester: "Semester 8", code: "E4", name: "Elective -4", credits: 3 }, { id: "pps-c55", semester: "Semester 8", code: "E5", name: "Elective -5", credits: 3 }, { id: "pps-c56", semester: "Semester 8", code: "E5", name: "Elective -6", credits: 3 }, { id: "pps-c57", semester: "Semester 8", code: "METS401", name: "Electrochemistry and Corrosion", credits: 3 }, { id: "pps-c58", semester: "Semester 8", code: "CHES406", name: "Economics of Oil and Gas", credits: 2 }, { id: "pps-c59", semester: "Semester 8", code: "CHES407", name: "Separation Processes", credits: 2 }, { id: "pps-c60", semester: "Semester 8", code: "PPSS482", name: "Graduation Project - 2", credits: 3 }
         ],
         "Water Engineering and Environment (WEE)": [
             { id: "wee-c1", semester: "Semester 1", code: "CHES001", name: "Chemistry for Engineers", credits: 2 },
@@ -1121,7 +1334,7 @@
             { id: "cie-c61", semester: "Semester 8", code: "CIES482", name: "GRADUATION PROJECT 2", credits: 3 }
         ]
     };
-    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     const undoStack = [];
     let currentMajor = Object.keys(majorCourseData)[0];
     const plannerContainer = document.getElementById('plannerContainer');
@@ -1131,6 +1344,22 @@
     let currentY = 0;
     let lastDropTarget = null;
 
+    // Night Mode Toggle
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    function updateDarkModeButton() {
+        const isNight = document.documentElement.classList.contains('night-mode');
+        darkModeToggle.textContent = isNight ? '☀️ Light Mode' : '🌙 Night Mode';
+        darkModeToggle.setAttribute('aria-pressed', isNight ? 'true' : 'false');
+    }
+    updateDarkModeButton();
+    darkModeToggle.addEventListener('click', () => {
+        const isNight = document.documentElement.classList.toggle('night-mode');
+        updateDarkModeButton();
+        try {
+            localStorage.setItem('nightMode', isNight ? 'true' : 'false');
+        } catch (e) {}
+    });
+
     const googleBtn = document.getElementById('googleSignInBtn');
     const signOutBtn = document.getElementById('signOutBtn');
     const userInfo = document.getElementById('userInfo');
@@ -1138,15 +1367,127 @@
     const userName = document.getElementById('userName');
     const syncStatus = document.getElementById('syncStatus');
 
-    googleBtn.addEventListener('click', () => {
-        if(!isFirebaseReady) { alert("Firebase not configured!"); return; }
-        const provider = new GoogleAuthProvider();
-        signInWithPopup(auth, provider).catch(error => {
+    const nativeWindowOpen = window.open;
+    let pendingAuthPopup = null;
+
+    function startRedirectSignIn(provider) {
+        try {
+            sessionStorage.setItem('cufe_redirect_pending', '1');
+        } catch (e) {}
+        signInWithRedirect(auth, provider).catch(error => {
+            try { sessionStorage.removeItem('cufe_redirect_pending'); } catch (e) {}
             console.error("Sign-in error:", error);
             if (error.code === 'auth/unauthorized-domain') {
                 alert("Please add cufeplan.tech to Authorized Domains in your Firebase Console!");
             } else {
                 alert("Sign in failed: " + error.message);
+            }
+        });
+    }
+
+    googleBtn.addEventListener('click', () => {
+        if(!isFirebaseReady) { alert("Firebase not configured!"); return; }
+
+        if (pendingAuthPopup) {
+            try { if (!pendingAuthPopup.closed) pendingAuthPopup.close(); } catch (e) {}
+            pendingAuthPopup = null;
+        }
+        window.open = nativeWindowOpen;
+
+        const provider = new GoogleAuthProvider();
+        const isMobileOrTablet = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isStandalonePWA = window.navigator.standalone === true ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+        // Open popup synchronously within the user tap so Safari iOS does not block it
+        // after Firebase resolves App Check / auth iframe initialization asynchronously.
+        let preOpenedWin = null;
+        if (!isStandalonePWA) {
+            try {
+                if (isMobileOrTablet) {
+                    preOpenedWin = nativeWindowOpen.call(window, '', '_blank');
+                } else {
+                    const w = 500, h = 600;
+                    const top = Math.max((window.screen.availHeight - h) / 2, 0);
+                    const left = Math.max((window.screen.availWidth - w) / 2, 0);
+                    preOpenedWin = nativeWindowOpen.call(
+                        window,
+                        '',
+                        '_blank',
+                        `scrollbars=yes,resizable=yes,status=yes,location=yes,toolbar=no,menubar=no,width=${w},height=${h},top=${top},left=${left}`
+                    );
+                }
+                if (preOpenedWin && preOpenedWin.closed) {
+                    preOpenedWin = null;
+                }
+            } catch (e) {
+                preOpenedWin = null;
+            }
+        }
+
+        if (!preOpenedWin) {
+            startRedirectSignIn(provider);
+            return;
+        }
+
+        try {
+            preOpenedWin.document.write('<!doctype html><title>Signing in...</title><body style="font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;color:#555;">Connecting to Google Sign-In...</body>');
+            preOpenedWin.document.close();
+        } catch (e) {}
+
+        pendingAuthPopup = preOpenedWin;
+        const openOverride = function(url, target, windowFeatures) {
+            if (typeof url === 'string' && url.includes('/__/auth/')) {
+                if (window.open === openOverride) {
+                    window.open = nativeWindowOpen;
+                }
+                const win = preOpenedWin;
+                preOpenedWin = null;
+                if (pendingAuthPopup === win) {
+                    pendingAuthPopup = null;
+                }
+                try {
+                    if (win && !win.closed) {
+                        try {
+                            win.location.replace(url);
+                        } catch (e) {
+                            win.location.href = url;
+                        }
+                        return win;
+                    }
+                } catch (e) {}
+            }
+            return nativeWindowOpen.apply(window, arguments);
+        };
+        window.open = openOverride;
+
+        signInWithPopup(auth, provider).catch(error => {
+            console.error("Sign-in error:", error);
+            if (error.code === 'auth/cancelled-popup-request') {
+                return;
+            }
+            if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+                startRedirectSignIn(provider);
+                return;
+            }
+            if (error.code === 'auth/unauthorized-domain') {
+                alert("Please add cufeplan.tech to Authorized Domains in your Firebase Console!");
+            } else {
+                alert("Sign in failed: " + error.message);
+            }
+        }).finally(() => {
+            if (window.open === openOverride) {
+                window.open = nativeWindowOpen;
+            }
+            if (preOpenedWin) {
+                try {
+                    if (!preOpenedWin.closed) preOpenedWin.close();
+                } catch (e) {}
+                if (pendingAuthPopup === preOpenedWin) {
+                    pendingAuthPopup = null;
+                }
+                preOpenedWin = null;
             }
         });
     });
